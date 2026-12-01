@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THS Manjeri Class 8 Education Portal">
+  <title>THS MANJERI | Education Portal</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#071426;color:#fff;font-family:Arial,sans-serif}
+    header{padding:23px;background:#102e52;border-bottom:1px solid #245078}
+    .logo{font-size:25px;font-weight:bold;letter-spacing:2px}.logo span{color:#39bdff}
+    .tagline{font-size:11px;color:#a4c9ed;margin-top:7px}
+    #intro{position:fixed;inset:0;background:radial-gradient(circle,#174e80,#020711 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:100;animation:out .8s ease 3s forwards}.introTitle{font-size:32px;font-weight:900;text-shadow:0 0 25px #16aaff}.introSub{color:#58caff;margin-top:12px;letter-spacing:4px}@keyframes out{to{opacity:0;visibility:hidden}}
+    .welcome{margin:22px 16px;padding:25px 20px;border-radius:18px;background:linear-gradient(120deg,#14518a,#092440);border:1px solid #2975ad}.welcome h2{font-size:24px;margin-bottom:12px}.welcome p{font-size:13px;color:#c5ddf5;line-height:1.7}.sectionTitle{margin:25px 19px 16px;font-size:19px}
+    .subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:0 16px}.subject{background:#102440;border:1px solid #24476d;border-radius:15px;padding:22px 8px;text-align:center;cursor:pointer}.subject:active{background:#17436e}.emoji{font-size:34px;margin-bottom:12px}.subject h3{font-size:14px}.subject p{font-size:10px;color:#75bce9;margin-top:8px}
+    .page{display:none;padding:20px 17px;min-height:65vh}.back{background:#1676b8;color:white;border:0;padding:12px 20px;border-radius:10px;margin-bottom:22px}.panel{background:#102440;border:1px solid #24476d;padding:17px;border-radius:15px;margin-top:18px}.upload{display:block;background:#1767a5;padding:15px;text-align:center;border-radius:10px;margin-top:15px;cursor:pointer}.upload input{display:none}.pdfItem{background:#193858;padding:13px;border-radius:10px;margin-top:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.pdfName{color:#70ceff;font-size:13px;flex:1;overflow-wrap:anywhere}.openBtn,.deleteBtn{border:0;padding:9px;border-radius:8px;color:white}.openBtn{background:#147cbb}.deleteBtn{background:#b52e3e}.empty{color:#9bbbd8;font-size:13px;padding:10px 0}.info{margin:25px 17px;padding:18px;background:#102440;border-radius:13px;color:#a8c9e9;font-size:13px;line-height:1.8}footer{text-align:center;padding:25px;font-size:11px;color:#6785a5}#status{font-size:12px;color:#6bcaff;margin-top:12px}
+    @media(min-width:700px){body{max-width:900px;margin:auto}.subjects{grid-template-columns:repeat(3,1fr)}.welcome{margin-top:30px}}
+  </style>
+</head>
+<body>
+  <div id="intro"><div class="introTitle">THS MANJERI</div><div class="introSub">CLASS 8</div><p style="margin-top:25px;color:#91b9df;font-size:11px">EDUCATION PORTAL</p></div>
+  <header><div class="logo">THS <span>MANJERI</span></div><div class="tagline">CLASS 8 • EDUCATION PORTAL</div></header>
+  <main id="home">
+    <div class="welcome"><h2>WELCOME STUDENTS 👋</h2><p>Welcome to THS Manjeri Education Portal. Your learning journey starts here.</p></div>
+    <h2 class="sectionTitle">📚 SUBJECTS</h2>
+    <div class="subjects">
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('മലയാളം')" onkeydown="subjectKey(event,'മലയാളം')"><div class="emoji">📖</div><h3>മലയാളം</h3><p>VIEW MATERIALS</p></div>
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('English')" onkeydown="subjectKey(event,'English')"><div class="emoji">📘</div><h3>English</h3><p>VIEW MATERIALS</p></div>
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('ഗണിതം')" onkeydown="subjectKey(event,'ഗണിതം')"><div class="emoji">📐</div><h3>ഗണിതം</h3><p>VIEW MATERIALS</p></div>
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('അടിസ്ഥാന ശാസ്ത്രം')" onkeydown="subjectKey(event,'അടിസ്ഥാന ശാസ്ത്രം')"><div class="emoji">🔬</div><h3>അടിസ്ഥാന ശാസ്ത്രം</h3><p>VIEW MATERIALS</p></div>
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('സാമൂഹ്യശാസ്ത്രം')" onkeydown="subjectKey(event,'സാമൂഹ്യശാസ്ത്രം')"><div class="emoji">🌍</div><h3>സാമൂഹ്യശാസ്ത്രം</h3><p>VIEW MATERIALS</p></div>
+      <div class="subject" role="button" tabindex="0" onclick="openSubject('Technical Subject')" onkeydown="subjectKey(event,'Technical Subject')"><div class="emoji">⚙️</div><h3>Technical Subject</h3><p>VIEW MATERIALS</p></div>
+    </div>
+    <div class="info">💡 STUDY SMART<br>Textbooks • Notes • Study Materials</div>
+  </main>
+  <section class="page" id="subjectPage">
+    <button class="back" onclick="goHome()">← BACK HOME</button><h2 id="subjectName"></h2><p style="color:#91b9df;font-size:12px;margin-top:8px">CLASS 8 • PDF LIBRARY</p>
+    <div class="panel"><h3>📚 AVAILABLE PDF BOOKS</h3><div id="pdfList"><div class="empty">No PDF added yet.</div></div></div>
+    <div class="panel"><h3>📤 ADD NEW PDF</h3><p style="font-size:12px;color:#a8c9e9;margin-top:10px">Choose a PDF from your phone.</p><label class="upload">📁 SELECT PDF FILE<input type="file" id="pdfUpload" accept=".pdf,application/pdf" multiple></label><div id="status"></div></div>
+  </section>
+  <footer>THS MANJERI<br>CLASS 8 EDUCATION PORTAL<br>© 2026</footer>
+  <script>
+    let currentSubject="";
+    const DB_NAME="THS_MANJERI_DB",STORE="pdfFiles";
+    function subjectKey(event,name){if(event.key==="Enter"||event.key===" "){event.preventDefault();openSubject(name)}}
+    function openDB(){return new Promise((resolve,reject)=>{const request=indexedDB.open(DB_NAME,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+    async function savePDF(name,subject,blob){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");const request=tx.objectStore(STORE).add({name,subject,file:blob});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+    async function getPDFs(subject){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly");const request=tx.objectStore(STORE).getAll();request.onsuccess=()=>resolve(request.result.filter(x=>x.subject===subject));request.onerror=()=>reject(request.error)})}
+    async function deletePDF(id){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");const request=tx.objectStore(STORE).delete(id);request.onsuccess=()=>resolve();request.onerror=()=>reject(request.error)})}
+    function openSubject(name){currentSubject=name;document.getElementById("home").style.display="none";document.getElementById("subjectPage").style.display="block";document.getElementById("subjectName").textContent=name;document.getElementById("status").textContent="";showPDFs();window.scrollTo(0,0)}
+    function goHome(){document.getElementById("subjectPage").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0)}
+    async function showPDFs(){const list=document.getElementById("pdfList");list.innerHTML='<div class="empty">Loading...</div>';try{const files=await getPDFs(currentSubject);list.innerHTML="";if(files.length===0){list.innerHTML='<div class="empty">📂 No PDF added yet.</div>';return}files.forEach(file=>{const item=document.createElement("div");item.className="pdfItem";const name=document.createElement("span");name.className="pdfName";name.textContent="📕 "+file.name;const open=document.createElement("button");open.className="openBtn";open.textContent="OPEN";open.onclick=()=>{const url=URL.createObjectURL(file.file);window.open(url,"_blank")};const del=document.createElement("button");del.className="deleteBtn";del.textContent="DELETE";del.onclick=async()=>{if(confirm("Delete this PDF?")){await deletePDF(file.id);showPDFs()}};item.append(name,open,del);list.appendChild(item)})}catch(error){list.textContent="Unable to load PDFs.";console.error(error)}}
+    document.getElementById("pdfUpload").addEventListener("change",async function(){const files=Array.from(this.files),status=document.getElementById("status");if(!files.length)return;for(const file of files){if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("PDF files only.");continue}try{status.textContent="Saving "+file.name+"...";await savePDF(file.name,currentSubject,file)}catch(error){alert("PDF save failed. Storage may be full.");console.error(error)}}this.value="";status.textContent="✅ PDF saved successfully!";showPDFs()});
+  </script>
+</body>
+</html>
